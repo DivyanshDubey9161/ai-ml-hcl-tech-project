@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🏠 House Price Predictor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", system-ui, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 30px;
+            color: #fff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        p.subtitle {
+            text-align: center;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        input:focus, select:focus {
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.6);
+        }
+
+        .btn {
+            margin-top: 25px;
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            color: #333;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+
+        .result {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .loading {
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🏠 House Price Prediction</h1>
+    <p class="subtitle">AI-powered real estate price estimation</p>
+
+    <div class="grid">
+
+        <div><label>Rooms</label><input id="rooms" type="number"></div>
+        <div><label>Bathrooms</label><input id="bathrooms" type="number"></div>
+        <div><label>Lot Size (sqft)</label><input id="lot_size_sqft" type="number"></div>
+        <div><label>Building Age (years)</label><input id="building_age_years" type="number"></div>
+        <div><label>Distance to City Center (km)</label><input id="distance_city_center_km" type="number"></div>
+        <div><label>Crime Rate Index</label><input id="crime_rate_index" type="number"></div>
+        <div><label>School Rating</label><input id="school_rating" type="number"></div>
+        <div><label>Public Transport Score</label><input id="public_transport_score" type="number"></div>
+        <div><label>Parking Spots</label><input id="parking_spots" type="number"></div>
+
+        <div>
+            <label>Garden</label>
+            <select id="has_garden">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Swimming Pool</label>
+            <select id="has_pool">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+        </div>
+
+        <div><label>Floor Number</label><input id="floor_number" type="number"></div>
+        <div><label>Material Quality</label><input id="material_quality_score" type="number"></div>
+        <div><label>Energy Efficiency</label><input id="energy_efficiency_rating" type="number"></div>
+        <div><label>Property Tax (%)</label><input id="property_tax_rate_percent" type="number"></div>
+        <div><label>HOA Fee (monthly)</label><input id="hoa_fee_monthly" type="number"></div>
+        <div><label>Distance to Park (km)</label><input id="proximity_to_park_km" type="number"></div>
+        <div><label>Noise Level</label><input id="noise_level_index" type="number"></div>
+        <div><label>Maintenance Cost</label><input id="maintenance_cost_monthly" type="number"></div>
+        <div><label>Internet Speed (Mbps)</label><input id="internet_speed_mbps" type="number"></div>
+
+    </div>
+
+    <button class="btn" onclick="predict()">🚀 Predict Price</button>
+
+    <div id="result" class="result"></div>
+
+    <footer>
+        Built with ❤️ using Machine Learning
+    </footer>
+</div>
+
+<script>
+function predict() {
+    const resultDiv = document.getElementById("result");
+    resultDiv.classList.add("loading");
+    resultDiv.innerText = "Calculating price...";
+
+    const fields = [
+        "rooms","bathrooms","lot_size_sqft","building_age_years",
+        "distance_city_center_km","crime_rate_index","school_rating",
+        "public_transport_score","parking_spots","has_garden","has_pool",
+        "floor_number","material_quality_score","energy_efficiency_rating",
+        "property_tax_rate_percent","hoa_fee_monthly","proximity_to_park_km",
+        "noise_level_index","maintenance_cost_monthly","internet_speed_mbps"
+    ];
+
+    const data = {};
+    for (let f of fields) {
+        const el = document.getElementById(f);
+        if (!el.value) {
+            resultDiv.innerText = "⚠️ Please fill all fields";
+            resultDiv.classList.remove("loading");
+            return;
+        }
+        data[f] = Number(el.value);
+    }
+
+    fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(res => {
+        resultDiv.classList.remove("loading");
+        resultDiv.innerText = "💰 Estimated Price: ₹ " + res.predicted_price.toLocaleString();
+    })
+    .catch(() => {
+        resultDiv.classList.remove("loading");
+        resultDiv.innerText = "❌ Server not reachable";
+    });
+}
+</script>
+
+</body>
+</html>
